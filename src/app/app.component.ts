@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, ViewChild } from '@angular/core';
+import { NgForm } from '@angular/forms';
 
 @Component({
   selector: 'app-root',
@@ -6,5 +7,27 @@ import { Component } from '@angular/core';
   styleUrls: ['./app.component.scss']
 })
 export class AppComponent {
-  title = 'Job_Application_form-2';
+
+  title = 'Employee_Leave_Application';
+
+  @ViewChild('EmplyeeForm')
+  EmplyeeForm!: NgForm;
+
+  ToValue!: string;
+  FromValue!: string;
+
+  onEmpSubmit() {
+
+    if (
+      this.EmplyeeForm.invalid ||
+      (this.ToValue && this.FromValue && this.ToValue < this.FromValue)
+    ) {
+      this.EmplyeeForm.control.markAllAsTouched();
+      return;
+    }
+
+    console.log(this.EmplyeeForm.value);
+
+    this.EmplyeeForm.resetForm();
+  }
 }
